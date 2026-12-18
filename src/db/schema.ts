@@ -20,7 +20,7 @@ const bytea = customType<{ data: Buffer; driverData: Buffer }>({
 export type AccessLevel = "public" | "registered" | "vip";
 export type UserRole = "user" | "admin";
 export type PostStatus = "published" | "draft";
-export type PageType = "content" | "games" | "wishlist" | "categories" | "about" | "contact" | "vip" | "link";
+export type PageType = "content" | "games" | "wishlist" | "categories" | "about" | "contact" | "vip" | "link" | "faq";
 export type MenuSection = "header" | "footer" | "both" | "none";
 export type VipRequestStatus = "pending" | "approved" | "rejected";
 
