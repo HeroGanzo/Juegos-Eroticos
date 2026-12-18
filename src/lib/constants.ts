@@ -45,6 +45,7 @@ export const PAGE_TYPES: { value: PageType; label: string; description: string }
   { value: "categories", label: "Categorías", description: "Muestra todas las categorías con su número de juegos." },
   { value: "about", label: "Sobre mí", description: "Muestra la sección «Sobre mí» configurada en el panel." },
   { value: "contact", label: "Contacto", description: "Datos de contacto, redes sociales y formulario de contacto." },
+  { value: "faq", label: "Preguntas frecuentes", description: "Acordeón con preguntas y respuestas ocultas que se revelan al hacer clic." },
   { value: "vip", label: "Planes VIP", description: "Planes de donación/suscripción y solicitud de acceso VIP." },
   { value: "link", label: "Enlace de menú", description: "Enlace interno o externo (por ejemplo /juegos o https://...)." },
 ];

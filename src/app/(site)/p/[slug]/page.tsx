@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { FaCrown, FaEnvelope, FaFileAlt, FaGamepad, FaListAlt, FaTags, FaUser } from "react-icons/fa";
+import { FaCrown, FaEnvelope, FaFileAlt, FaGamepad, FaListAlt, FaQuestion, FaTags, FaUser } from "react-icons/fa";
 import { Markdown, Notice, PageHeader } from "@/components/Bits";
 import { GameBrowser, pickParams } from "@/components/GameBrowser";
 import { LockedPanel } from "@/components/LockedPanel";
 import { AboutSection, CategoriesGrid, ContactSection, PlannedGamesList, VipSection } from "@/components/PageSections";
+import { FaqList } from "@/components/Faq";
+import { FAQ_ITEMS } from "@/lib/faq";
 import { canAccess, getViewer } from "@/lib/auth";
 import { getAllCategories, getAllPostTypes, getPageBySlug, getPlannedGamesForPage } from "@/lib/posts";
 import { getSettings } from "@/lib/settings";
@@ -49,6 +51,7 @@ const ICONS = {
   categories: <FaTags />,
   about: <FaUser />,
   contact: <FaEnvelope />,
+  faq: <FaQuestion />,
   vip: <FaCrown />,
   link: <FaFileAlt />,
 };
@@ -118,6 +121,9 @@ export default async function DynamicPage({ params, searchParams }: Props) {
         break;
       case "vip":
         body = <VipSection settings={settings} viewer={viewer} intro={page.content} />;
+        break;
+      case "faq":
+        body = <FaqList items={FAQ_ITEMS} />;
         break;
       default:
         body = (
